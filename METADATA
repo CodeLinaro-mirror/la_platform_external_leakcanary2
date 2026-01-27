@@ -14,7 +14,8 @@ third_party {
   identifier {
     type: "Git"
     value: "https://github.com/square/leakcanary"
-    version: "v2.14"
+    version: "8d29638ccf25e15d84b0119b6617f0069bc0b2d8"
+    closest_version: "v2.14"
     primary_source: true
   }
 }
