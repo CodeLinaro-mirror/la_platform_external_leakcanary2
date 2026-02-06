@@ -2,7 +2,8 @@ package shark
 
 import okio.Buffer
 import okio.BufferedSink
-import okio.Okio
+import okio.buffer
+import okio.sink
 import shark.GcRoot.Debugger
 import shark.GcRoot.Finalizing
 import shark.GcRoot.InternedString
@@ -35,6 +36,7 @@ import shark.HprofRecord.HeapDumpRecord.ObjectRecord.PrimitiveArrayDumpRecord.In
 import shark.HprofRecord.HeapDumpRecord.ObjectRecord.PrimitiveArrayDumpRecord.LongArrayDump
 import shark.HprofRecord.HeapDumpRecord.ObjectRecord.PrimitiveArrayDumpRecord.ShortArrayDump
 import shark.HprofRecord.LoadClassRecord
+import shark.HprofRecord.StackFrameRecord
 import shark.HprofRecord.StackTraceRecord
 import shark.HprofRecord.StringRecord
 import shark.PrimitiveType.BOOLEAN
@@ -153,6 +155,9 @@ class HprofWriter private constructor(
           writeInt(record.stackFrameIds.size)
           writeIdArray(record.stackFrameIds)
         }
+      }
+      is StackFrameRecord -> {
+        SharkLog.d { "Ignoring writing of StackFrameRecord, not supported yet." }
       }
       is GcRootRecord -> {
         with(workBuffer) {
@@ -400,13 +405,13 @@ class HprofWriter private constructor(
   ) {
     flushHeapBuffer()
     workBuffer.block()
-    writeTagHeader(tag, workBuffer.size())
+    writeTagHeader(tag, workBuffer.size)
     writeAll(workBuffer)
   }
 
   private fun BufferedSink.flushHeapBuffer() {
-    if (workBuffer.size() > 0) {
-      writeTagHeader(HprofRecordTag.HEAP_DUMP.tag, workBuffer.size())
+    if (workBuffer.size > 0) {
+      writeTagHeader(HprofRecordTag.HEAP_DUMP.tag, workBuffer.size)
       writeAll(workBuffer)
       writeTagHeader(HprofRecordTag.HEAP_DUMP_END.tag, 0)
     }
@@ -438,7 +443,7 @@ class HprofWriter private constructor(
       hprofFile: File,
       hprofHeader: HprofHeader = HprofHeader()
     ): HprofWriter {
-      return openWriterFor(Okio.buffer(Okio.sink(hprofFile.outputStream())), hprofHeader)
+      return openWriterFor(hprofFile.outputStream().sink().buffer(), hprofHeader)
     }
 
     fun openWriterFor(
