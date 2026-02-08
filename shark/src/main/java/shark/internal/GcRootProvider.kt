@@ -40,6 +40,9 @@ internal class GcRootProvider(
         is NativeGlobalVariablePattern -> {
           jniGlobals[pattern.className] = referenceMatcher
         }
+        else -> {
+          // Ignored
+        }
       }
     }
     this.jniGlobalReferenceMatchers = jniGlobals
