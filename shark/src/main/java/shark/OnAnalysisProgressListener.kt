@@ -26,9 +26,9 @@ fun interface OnAnalysisProgressListener {
 
     init {
       val lowercaseName = name.replace("_", " ")
-        .toLowerCase(Locale.US)
+        .lowercase(Locale.US)
       humanReadableName =
-        lowercaseName.substring(0, 1).toUpperCase(Locale.US) + lowercaseName.substring(1)
+        lowercaseName.substring(0, 1).uppercase(Locale.US) + lowercaseName.substring(1)
     }
   }
 

@@ -83,6 +83,9 @@ class HprofDeobfuscator {
             is PrimitiveArrayDumpRecord -> maxId.coerceAtLeast(record.id)
           }
         }
+        else -> {
+          // Ignored record
+        }
       }
     }
     return Triple(hprofStringCache, classNames, maxId)

@@ -32,6 +32,9 @@ internal class JavaLocalReferenceReader(
         is JavaLocalPattern -> {
           threadNames[pattern.threadName] = referenceMatcher
         }
+        else -> {
+          // Ignored
+        }
       }
     }
     this.threadNameReferenceMatchers = threadNames

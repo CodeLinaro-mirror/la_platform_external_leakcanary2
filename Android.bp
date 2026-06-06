@@ -43,3 +43,61 @@ android_library {
     min_sdk_version: "14",
     java_version: "1.8",
 }
+
+java_library {
+    name: "shark-log",
+    srcs: ["shark-log/src/main/java/**/*.kt"],
+    sdk_version: "current",
+    java_version: "1.8",
+    visibility: ["//visibility:public"],
+}
+
+java_library {
+    name: "shark-hprof",
+    srcs: ["shark-hprof/src/main/java/**/*.kt"],
+    static_libs: [
+        "shark-log",
+        "okio-lib",
+    ],
+    sdk_version: "current",
+    java_version: "1.8",
+    visibility: ["//visibility:public"],
+}
+
+java_library {
+    name: "shark-graph",
+    srcs: ["shark-graph/src/main/java/**/*.kt"],
+    static_libs: [
+        "shark-hprof",
+        "okio-lib",
+    ],
+    sdk_version: "current",
+    java_version: "1.8",
+    visibility: ["//visibility:public"],
+}
+
+java_library {
+    name: "shark",
+    srcs: [
+        "shark/src/main/java/**/*.kt",
+        "shark/src/main/java/**/*.java",
+    ],
+    static_libs: [
+        "shark-graph",
+        "okio-lib",
+    ],
+    sdk_version: "current",
+    java_version: "1.8",
+    visibility: ["//visibility:public"],
+}
+
+java_library {
+    name: "shark-android",
+    srcs: ["shark-android/src/main/java/**/*.kt"],
+    static_libs: [
+        "shark",
+    ],
+    sdk_version: "current",
+    java_version: "1.8",
+    visibility: ["//visibility:public"],
+}

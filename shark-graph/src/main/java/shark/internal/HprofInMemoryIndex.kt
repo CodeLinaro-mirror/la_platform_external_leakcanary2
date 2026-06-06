@@ -628,6 +628,9 @@ internal class HprofInMemoryIndex private constructor(
               writeTruncatedLong(recordSize, bytesForPrimitiveArraySize)
             }
         }
+        else -> {
+          // Ignored record
+        }
       }
     }
 
@@ -741,6 +744,9 @@ internal class HprofInMemoryIndex private constructor(
             if (id != ValueHolder.NULL_REFERENCE) {
               stickyClassGcRootIds += id
             }
+          }
+          else -> {
+            // Ignored record
           }
         }
       }
